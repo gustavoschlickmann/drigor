@@ -19,6 +19,11 @@ summary::-webkit-details-marker{display:none}
 </style>
 <style>*{box-sizing:border-box}</style>
 <!-- Meta Pixel: cole o código do pixel aqui -->
+<style>
+#cta-hero.cta-hidden{display:none !important}
+#cta-hero.cta-show{animation:ctaIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ctaIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2420; background: #F6F4EF; width: 100%">
@@ -30,9 +35,9 @@ summary::-webkit-details-marker{display:none}
 <h1 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 5vw, 56px); line-height: 1.1; font-weight: 700; max-width: 900px">Emagreça com Mounjaro sem efeito rebote, sem perder massa muscular e sem sustos no caminho</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D6E4DD; max-width: 720px">O Método SER mostra o que comer, como se preparar e como agir antes, durante e depois do uso — com comida de verdade, prática e sem gastar muito.</p>
 <div style="width: 100%; max-width: 360px; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #0E261F; border: 1px solid #2D5446; box-shadow: 0 24px 60px rgba(0,0,0,0.35)">
-<video src="/vsl.mp4" poster="/vsl-poster.jpg" controls playsinline preload="metadata" aria-label="Vídeo de apresentação do Método SER com o Igor, legendado" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #0E261F"></video>
+<video id="vsl" src="/vsl.mp4" poster="/vsl-poster.jpg" controls playsinline preload="metadata" aria-label="Vídeo de apresentação do Método SER com o Igor, legendado" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #0E261F"></video>
 </div>
-<a href="#oferta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 40px; border-radius: 999px; background: #B9521F; color: #FFFFFF; font-weight: 600; font-size: 18px; text-decoration: none">Quero o Método SER por R$ 87,95</a>
+<a id="cta-hero" class="cta-hidden" href="#oferta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 40px; border-radius: 999px; background: #B9521F; color: #FFFFFF; font-weight: 600; font-size: 18px; text-decoration: none">Quero o Método SER por R$ 87,95</a>
 <span style="font-size: 14px; color: #A8D5BF">Acesso imediato · Garantia de 7 dias · Pagamento seguro Hotmart</span>
 </div>
 </section>
@@ -124,5 +129,10 @@ summary::-webkit-details-marker{display:none}
 </footer>
 
 </div>
+<script>
+(function(){var v=document.getElementById('vsl'),b=document.getElementById('cta-hero');
+if(!v||!b)return;
+v.addEventListener('ended',function(){if(b.classList.contains('cta-hidden')){b.classList.remove('cta-hidden');b.classList.add('cta-show');}});})();
+</script>
 </body>
 </html>
