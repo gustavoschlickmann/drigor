@@ -20,9 +20,22 @@ summary::-webkit-details-marker{display:none}
 <style>*{box-sizing:border-box}</style>
 <!-- Meta Pixel: cole o código do pixel aqui -->
 <style>
-#cta-hero.cta-hidden{display:none !important}
-#cta-hero.cta-show{animation:ctaIn .6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes ctaIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.vsl-box{position:relative;width:100%;max-width:360px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#0E261F;border:1px solid #2D5446;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.vsl-box video{display:block;width:100%;height:100%;object-fit:cover;background:#0E261F;pointer-events:none}
+.vsl-overlay,.vsl-pause{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font:inherit;color:#F6F4EF}
+.vsl-overlay{background:rgba(14,38,31,.35);align-items:flex-start;padding-top:18%}
+.vsl-pause[hidden],.vsl-overlay[hidden]{display:none}
+.vsl-pill{display:flex;align-items:center;gap:12px;background:#B9521F;color:#fff;padding:14px 20px;border-radius:16px;font-size:15px;line-height:1.3;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.vsl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.18)}
+.vsl-bar-fill{height:100%;width:0;background:#E0793F;transition:width .25s linear}
+.cta-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.cta-wrap.locked #cta-hero{filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
+.cta-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;color:#F6F4EF;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none;white-space:nowrap}
+.cta-wrap:not(.locked) .cta-lock{display:none}
+.cta-wrap.unlocked #cta-hero{animation:ctaIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ctaIn{0%{filter:blur(4px);opacity:.55;transform:scale(.96)}60%{transform:scale(1.04)}100%{filter:none;opacity:1;transform:none}}
+@media (max-width:420px){.cta-lock{font-size:13px}}
 </style>
 </head>
 <body>
@@ -34,10 +47,21 @@ summary::-webkit-details-marker{display:none}
 <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A8D5BF">Para quem usa ou vai começar a usar Mounjaro</span>
 <h1 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 5vw, 56px); line-height: 1.1; font-weight: 700; max-width: 900px">Emagreça com Mounjaro sem efeito rebote, sem perder massa muscular e sem sustos no caminho</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D6E4DD; max-width: 720px">O Método SER mostra o que comer, como se preparar e como agir antes, durante e depois do uso — com comida de verdade, prática e sem gastar muito.</p>
-<div style="width: 100%; max-width: 360px; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #0E261F; border: 1px solid #2D5446; box-shadow: 0 24px 60px rgba(0,0,0,0.35)">
-<video id="vsl" src="/vsl.mp4" poster="/vsl-poster.jpg" controls playsinline preload="metadata" aria-label="Vídeo de apresentação do Método SER com o Igor, legendado" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #0E261F"></video>
+<div id="vsl-box" class="vsl-box">
+<video id="vsl" src="/vsl.mp4" poster="/vsl-poster.jpg" playsinline webkit-playsinline muted autoplay preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" aria-label="Vídeo de apresentação do Método SER com o Igor, legendado"></video>
+<button id="vsl-overlay" class="vsl-overlay" type="button" aria-label="Ativar o som e assistir do início">
+<span class="vsl-pill"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><span id="vsl-overlay-text">Seu vídeo já começou<br><strong>Clique para ouvir</strong></span></span>
+</button>
+<button id="vsl-pause" class="vsl-pause" type="button" aria-label="Continuar assistindo" hidden>
+<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(14,38,31,.75)" stroke="#A8D5BF" stroke-width="2"/><path d="M26 20 46 32 26 44Z" fill="#F6F4EF"/></svg>
+</button>
+<div class="vsl-bar" aria-hidden="true"><div id="vsl-bar-fill" class="vsl-bar-fill"></div></div>
 </div>
-<a id="cta-hero" class="cta-hidden" href="#oferta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 40px; border-radius: 999px; background: #B9521F; color: #FFFFFF; font-weight: 600; font-size: 18px; text-decoration: none">Quero o Método SER por R$ 87,95</a>
+<div id="cta-wrap" class="cta-wrap locked">
+<a id="cta-hero" href="#oferta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 28px; border-radius: 999px; background: #B9521F; color: #FFFFFF; font-weight: 600; font-size: 17px; white-space: nowrap; text-decoration: none">Quero o Método SER por R$ 87,95</a>
+<div class="cta-lock" aria-live="polite"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Assista ao vídeo até o final para liberar</span></div>
+</div>
+<p id="cta-note" style="margin: -12px 0 0; font-size: 14px; line-height: 1.5; color: #D6E4DD; max-width: 360px">Não compre antes de assistir: em menos de 1 minuto você entende se o Método SER é para você.</p>
 <span style="font-size: 14px; color: #A8D5BF">Acesso imediato · Garantia de 7 dias · Pagamento seguro Hotmart</span>
 </div>
 </section>
@@ -130,9 +154,32 @@ summary::-webkit-details-marker{display:none}
 
 </div>
 <script>
-(function(){var v=document.getElementById('vsl'),b=document.getElementById('cta-hero');
-if(!v||!b)return;
-v.addEventListener('ended',function(){if(b.classList.contains('cta-hidden')){b.classList.remove('cta-hidden');b.classList.add('cta-show');}});})();
+(function(){
+var v=document.getElementById('vsl'),ov=document.getElementById('vsl-overlay'),ovt=document.getElementById('vsl-overlay-text'),
+pz=document.getElementById('vsl-pause'),fill=document.getElementById('vsl-bar-fill'),wrap=document.getElementById('cta-wrap'),
+note=document.getElementById('cta-note'),started=false,done=false;
+if(!v)return;
+v.addEventListener('contextmenu',function(e){e.preventDefault();});
+// barra: rápida no começo, devagar no fim
+function prog(x){x=Math.min(Math.max(x,0),1);return 1-Math.pow(1-x,2.6);}
+v.addEventListener('timeupdate',function(){if(v.duration)fill.style.width=(done?100:prog(v.currentTime/v.duration)*100)+'%';});
+// autoplay mudo; se o navegador bloquear, pede clique
+var p=v.play();if(p&&p.catch)p.catch(function(){ovt.innerHTML='Clique para <strong>assistir com som</strong>';});
+ov.addEventListener('click',function(){started=true;v.muted=false;v.currentTime=0;v.play();ov.hidden=true;});
+// sem player: toque pausa/continua, sem avançar
+v.parentNode.addEventListener('click',function(e){if(!started||done||e.target===ov||ov.contains(e.target))return;
+ if(e.target===pz||pz.contains(e.target)){v.play();pz.hidden=true;return;}
+ v.pause();pz.hidden=false;});
+var last=0;v.addEventListener('timeupdate',function(){if(!v.seeking)last=v.currentTime;});
+v.addEventListener('seeking',function(){if(v.currentTime>last+1)v.currentTime=last;});
+v.addEventListener('ended',function(){
+ if(!started){v.currentTime=0;v.play();return;} // ainda mudo: repete até a pessoa ativar o som
+ done=true;fill.style.width='100%';pz.hidden=true;
+ wrap.classList.remove('locked');wrap.classList.add('unlocked');if(note)note.style.display='none';
+ ov.hidden=false;ovt.innerHTML='Assistir <strong>de novo</strong>';started=false;
+ var ic=ov.querySelector('svg');if(ic)ic.innerHTML='<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/>';
+});
+})();
 </script>
 </body>
 </html>
