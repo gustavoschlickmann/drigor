@@ -18,7 +18,18 @@ summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 </style>
 <style>*{box-sizing:border-box}</style>
-<!-- Meta Pixel: cole o código do pixel aqui -->
+<!-- Meta Pixel: troque o ID abaixo pelo do pixel do Método SER -->
+<script>
+window.SER_PIXEL_ID='';
+if(window.SER_PIXEL_ID){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',window.SER_PIXEL_ID);fbq('track','PageView');
+}
+</script>
 <style>
 .vsl-box{position:relative;width:100%;max-width:360px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#0E261F;border:1px solid #2D5446;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .vsl-box video{display:block;width:100%;height:100%;object-fit:cover;background:#0E261F;pointer-events:none}
@@ -130,7 +141,7 @@ summary::-webkit-details-marker{display:none}
 <li>✓ Acesso ao conteúdo atual do curso</li>
 </ul>
 <span style="margin-top: auto; font-family: Sora, sans-serif; font-size: 52px; font-weight: 700; color: #14352B">R$ 47</span>
-<a href="#oferta" data-checkout="PENDENTE-ESSENCIAL" style="display: flex; align-items: center; justify-content: center; min-height: 60px; border-radius: 999px; background: #14352B; color: #FFFFFF; font-weight: 600; font-size: 18px; text-decoration: none">Quero o Essencial</a>
+<a href="https://pay.hotmart.com/R102487462U?off=1hpd1akm" data-checkout="essencial" data-value="47" style="display: flex; align-items: center; justify-content: center; min-height: 60px; border-radius: 999px; background: #14352B; color: #FFFFFF; font-weight: 600; font-size: 18px; text-decoration: none">Quero o Essencial</a>
 </div>
 <div style="flex: 1 1 300px; max-width: 390px; background: #F6F4EF; border: 3px solid #B9521F; border-radius: 24px; padding: 40px 32px; display: flex; flex-direction: column; gap: 20px; text-align: center; position: relative">
 <span style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #B9521F; color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: .04em; padding: 6px 14px; border-radius: 999px; white-space: nowrap">MAIS VANTAJOSO</span>
@@ -146,7 +157,7 @@ summary::-webkit-details-marker{display:none}
 <span style="font-family: Sora, sans-serif; font-size: 52px; font-weight: 700; color: #14352B">R$ 57</span>
 <span style="font-size: 14px; color: #4A554F">só R$ 10 a mais que o Essencial</span>
 </div>
-<a href="#oferta" data-checkout="PENDENTE-VITALICIO" style="display: flex; align-items: center; justify-content: center; min-height: 60px; border-radius: 999px; background: #B9521F; color: #FFFFFF; font-weight: 600; font-size: 18px; text-decoration: none">Quero com atualizações</a>
+<a href="https://pay.hotmart.com/R102487462U?off=7utjfnzx" data-checkout="vitalicio" data-value="57" style="display: flex; align-items: center; justify-content: center; min-height: 60px; border-radius: 999px; background: #B9521F; color: #FFFFFF; font-weight: 600; font-size: 18px; text-decoration: none">Quero com atualizações</a>
 </div>
 <div style="flex: 1 1 300px; max-width: 390px; background: #F6F4EF; border: 3px solid transparent; border-radius: 24px; padding: 40px 32px; display: flex; flex-direction: column; gap: 20px; text-align: center">
 <h3 style="margin: 0; font-family: Sora, sans-serif; font-size: 24px">Combo completo vitalício</h3>
@@ -160,7 +171,7 @@ summary::-webkit-details-marker{display:none}
 <span style="font-family: Sora, sans-serif; font-size: 52px; font-weight: 700; color: #14352B">R$ 77</span>
 <span style="font-size: 14px; color: #4A554F">separado sairia R$ 91</span>
 </div>
-<a href="#oferta" data-checkout="PENDENTE-COMBO" style="display: flex; align-items: center; justify-content: center; min-height: 60px; border-radius: 999px; background: #14352B; color: #FFFFFF; font-weight: 600; font-size: 18px; text-decoration: none">Quero o combo</a>
+<span aria-disabled="true" data-checkout-combo="em-breve" style="display: flex; align-items: center; justify-content: center; min-height: 60px; border-radius: 999px; background: #C9CFCB; color: #4A554F; font-weight: 600; font-size: 18px; cursor: default">Em breve</span>
 </div>
 </div>
 <p style="margin: 0; font-size: 14px; color: #D6E4DD; line-height: 1.5; text-align: center"><strong>Garantia de 7 dias</strong> em todos os planos. Se não for para você, pede o reembolso direto na Hotmart.</p>
@@ -214,6 +225,34 @@ v.addEventListener('ended',function(){
  ov.hidden=false;ovt.innerHTML='Assistir <strong>de novo</strong>';started=false;
  var ic=ov.querySelector('svg');if(ic)ic.innerHTML='<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/>';
 });
+})();
+</script>
+<script>
+// Rastreio: guarda UTMs/fbclid da 1a visita, repassa ao checkout da Hotmart e dispara eventos do pixel
+(function(){
+var KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid'],
+q=new URLSearchParams(location.search),saved={};
+try{saved=JSON.parse(localStorage.getItem('ser_utm')||'{}');}catch(e){}
+var fresh={};KEYS.forEach(function(k){if(q.get(k))fresh[k]=q.get(k);});
+if(Object.keys(fresh).length){saved=fresh;saved._t=Date.now();try{localStorage.setItem('ser_utm',JSON.stringify(saved));}catch(e){}}
+if(saved._t&&Date.now()-saved._t>30*864e5)saved={};
+function track(ev,data){if(window.fbq)fbq('track',ev,data||{});}
+document.querySelectorAll('a[data-checkout]').forEach(function(a){
+ var u=new URL(a.href);
+ KEYS.forEach(function(k){if(saved[k]&&k!=='fbclid')u.searchParams.set(k,saved[k]);});
+ // sck aparece no relatório de vendas da Hotmart: origem|meio|campanha|anúncio
+ if(!saved.sck&&saved.utm_source)u.searchParams.set('sck',[saved.utm_source,saved.utm_medium,saved.utm_campaign,saved.utm_content].filter(Boolean).join('|'));
+ if(!saved.src&&saved.utm_source)u.searchParams.set('src',saved.utm_source);
+ a.href=u.toString();
+ a.addEventListener('click',function(){track('InitiateCheckout',{value:+a.dataset.value,currency:'BRL',content_name:'Método SER '+a.dataset.checkout,content_ids:[a.dataset.checkout],content_type:'product'});});
+});
+// visualizou a oferta
+var of=document.getElementById('oferta'),seen=false;
+if(of&&'IntersectionObserver' in window)new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;track('ViewContent',{content_name:'Oferta Método SER',value:57,currency:'BRL'});o.disconnect();}});},{threshold:.4}).observe(of);
+// VSL: 50% e fim
+var v=document.getElementById('vsl'),half=false,end=false;
+if(v){v.addEventListener('timeupdate',function(){if(!v.muted&&v.duration&&!half&&v.currentTime/v.duration>=.5){half=true;if(window.fbq)fbq('trackCustom','VSL50');}});
+v.addEventListener('ended',function(){if(!v.muted&&!end){end=true;if(window.fbq)fbq('trackCustom','VSLCompleta');}});}
 })();
 </script>
 </body>
