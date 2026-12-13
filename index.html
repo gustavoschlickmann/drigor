@@ -245,7 +245,7 @@ document.querySelectorAll('a[data-checkout]').forEach(function(a){
  if(!saved.sck&&saved.utm_source)u.searchParams.set('sck',[saved.utm_source,saved.utm_medium,saved.utm_campaign,saved.utm_content].filter(Boolean).join('|'));
  if(!saved.src&&saved.utm_source)u.searchParams.set('src',saved.utm_source);
  a.href=u.toString();
- a.addEventListener('click',function(){track('InitiateCheckout',{value:+a.dataset.value,currency:'BRL',content_name:'Método SER '+a.dataset.checkout,content_ids:[a.dataset.checkout],content_type:'product'});});
+ a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','CliqueComprar',{value:+a.dataset.value,currency:'BRL',content_name:'Método SER '+a.dataset.checkout,content_ids:[a.dataset.checkout],content_type:'product'});});
 });
 // visualizou a oferta
 var of=document.getElementById('oferta'),seen=false;
